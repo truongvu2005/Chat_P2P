@@ -281,29 +281,72 @@ namespace LanP2PChat
             }
         }
 
-        // --- HÀM IN TIN NHẮN (ĐÃ THÊM THAM SỐ IN ĐẬM) ---
+        // // --- HÀM IN TIN NHẮN (ĐÃ THÊM THAM SỐ IN ĐẬM) ---
+        // private void AppendMessage(string sender, string content, Color color, bool isBold)
+        // {
+        //     rtbChatHistory.SelectionStart = rtbChatHistory.TextLength;
+        //     rtbChatHistory.SelectionLength = 0;
+            
+        //     // 1. In tên người gửi (Luôn đậm)
+        //     rtbChatHistory.SelectionColor = color;
+        //     rtbChatHistory.SelectionFont = new Font(rtbChatHistory.Font, FontStyle.Bold);
+        //     rtbChatHistory.AppendText($"[{DateTime.Now:HH:mm}] {sender}: ");
+
+        //     // 2. In nội dung (Đậm nếu chưa đọc, Thường nếu đã đọc)
+        //     rtbChatHistory.SelectionColor = Color.Black;
+        //     if (isBold)
+        //     {
+        //         rtbChatHistory.SelectionFont = new Font(rtbChatHistory.Font, FontStyle.Bold); // In đậm nội dung
+        //     }
+        //     else
+        //     {
+        //         rtbChatHistory.SelectionFont = new Font(rtbChatHistory.Font, FontStyle.Regular); // Chữ thường
+        //     }
+            
+        //     rtbChatHistory.AppendText(content + "\n");
+        //     rtbChatHistory.ScrollToCaret();
+        // }
+
+        // --- HÀM IN TIN NHẮN (CĂN TRÁI / PHẢI) ---
         private void AppendMessage(string sender, string content, Color color, bool isBold)
         {
+            // 1. Đưa con trỏ xuống cuối để viết tin mới
             rtbChatHistory.SelectionStart = rtbChatHistory.TextLength;
             rtbChatHistory.SelectionLength = 0;
-            
-            // 1. In tên người gửi (Luôn đậm)
-            rtbChatHistory.SelectionColor = color;
-            rtbChatHistory.SelectionFont = new Font(rtbChatHistory.Font, FontStyle.Bold);
-            rtbChatHistory.AppendText($"[{DateTime.Now:HH:mm}] {sender}: ");
 
-            // 2. In nội dung (Đậm nếu chưa đọc, Thường nếu đã đọc)
-            rtbChatHistory.SelectionColor = Color.Black;
-            if (isBold)
+            // 2. XỬ LÝ CĂN LỀ (QUAN TRỌNG NHẤT)
+            if (sender == "Me")
             {
-                rtbChatHistory.SelectionFont = new Font(rtbChatHistory.Font, FontStyle.Bold); // In đậm nội dung
+                // Tin của mình -> Căn phải
+                rtbChatHistory.SelectionAlignment = HorizontalAlignment.Right;
             }
             else
             {
-                rtbChatHistory.SelectionFont = new Font(rtbChatHistory.Font, FontStyle.Regular); // Chữ thường
+                // Tin người khác / System -> Căn trái
+                rtbChatHistory.SelectionAlignment = HorizontalAlignment.Left;
             }
+
+            // 3. In tên người gửi (Thời gian + Tên)
+            rtbChatHistory.SelectionColor = color; // Màu tên (Xanh hoặc Đen)
+            rtbChatHistory.SelectionFont = new Font(rtbChatHistory.Font, FontStyle.Bold); // In đậm tên
+            rtbChatHistory.AppendText($"[{DateTime.Now:HH:mm}] {sender}:\n"); // Xuống dòng sau tên để nội dung nằm dưới
+
+            // 4. In nội dung tin nhắn
+            rtbChatHistory.SelectionColor = Color.Black; // Nội dung luôn màu đen cho dễ đọc
             
-            rtbChatHistory.AppendText(content + "\n");
+            // Xử lý in đậm nếu tin chưa đọc (Logic cũ)
+            if (isBold)
+            {
+                rtbChatHistory.SelectionFont = new Font(rtbChatHistory.Font, FontStyle.Bold);
+            } else
+            {
+                
+                rtbChatHistory.SelectionFont = new Font(rtbChatHistory.Font, FontStyle.Regular);
+            }
+
+            rtbChatHistory.AppendText(content + "\n"); // In nội dung và xuống dòng kết thúc tin
+
+            // 5. Cuộn xuống dưới cùng
             rtbChatHistory.ScrollToCaret();
         }
 

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LanP2PChat")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3403b7171f704445d66972be448a12e6c303a783")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+085e238e42800a2a7bfb16df7c9856eff3fe7f9b")]
 [assembly: System.Reflection.AssemblyProductAttribute("LanP2PChat")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LanP2PChat")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
